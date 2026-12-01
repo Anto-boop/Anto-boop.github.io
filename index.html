@@ -53,7 +53,7 @@
   section{padding:clamp(40px,7vw,72px) 0;border-top:1px solid var(--line)}
   .sec{display:grid;grid-template-columns:200px 1fr;gap:24px 48px}
   .sec>h2{font-size:26px;line-height:1.2;position:sticky;top:24px;align-self:start}
-  @media (max-width:760px){.sec{grid-template-columns:1fr;gap:36px}.sec>h2{position:static}}
+  @media (max-width:760px){.sec{grid-template-columns:1fr}.sec>h2{position:static}}
   .sec p{margin:0 0 1em;max-width:34em}
 
   /* proyectos: marcos de detección */
@@ -93,7 +93,43 @@
   .mail{display:inline-block;font:700 clamp(24px,5.2vw,48px)/1.15 var(--display);letter-spacing:-.02em;word-break:break-all;text-underline-offset:8px;text-decoration-thickness:3px;text-decoration-color:var(--box)}
   .mail:hover{color:var(--box)}
   footer{padding:36px 0 56px;color:var(--muted);font-size:15px;border-top:1px solid var(--line)}
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.name::before,.name .tag{animation:none}}
+
+  /* filtro por tecnología */
+  .filter{margin:0 0 30px}
+  .filter .hint{margin:0 0 12px;font:500 15px var(--display);color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font:500 14px/1 var(--display);padding:9px 13px;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:2px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .chip:hover{border-color:var(--box)}
+  .chip[aria-pressed="true"]{background:var(--box);border-color:var(--box);color:var(--on-box)}
+  .filter .state{min-height:1.6em;margin:14px 0 0;font-size:16px;color:var(--muted)}
+  .filter .clear{font:600 15px var(--display);background:none;border:0;padding:0;margin-left:8px;color:var(--ink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+  .frame{transition:opacity .25s,filter .25s}
+  .frame.dim{opacity:.28;filter:grayscale(1)}
+  .frame.hit{outline:3px solid var(--box);outline-offset:6px}
+
+  /* detector que sigue el cursor */
+  #det{position:fixed;left:0;top:0;width:0;height:0;border:2px solid var(--box);pointer-events:none;z-index:50;opacity:0;
+    transition:transform .14s ease-out,width .14s ease-out,height .14s ease-out,opacity .12s}
+  #det span{position:absolute;left:-2px;bottom:100%;margin-bottom:2px;background:var(--box);color:var(--on-box);font:500 12px/1 var(--label);padding:5px 8px;white-space:nowrap}
+  .det-toggle{font:500 14px var(--display);background:none;border:1.5px solid var(--line);color:var(--muted);padding:7px 12px;border-radius:2px;cursor:pointer}
+  .det-toggle[aria-pressed="true"]{border-color:var(--box);color:var(--ink)}
+  .det-toggle::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;background:var(--line)}
+  .det-toggle[aria-pressed="true"]::before{background:var(--box)}
+  @media (hover:none){.det-toggle,#det{display:none}}
+  .top a.on{color:var(--ink);text-decoration:underline;text-decoration-color:var(--box);text-decoration-thickness:3px;text-underline-offset:7px}
+
+  /* imágenes ampliables */
+  .shots button{all:unset;cursor:zoom-in;flex:none;display:block}
+  .shots button:focus-visible{outline:3px solid var(--box);outline-offset:3px}
+  dialog{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);max-height:92vh;color:#fff}
+  dialog::backdrop{background:rgba(8,12,17,.88)}
+  dialog figure{margin:0;display:grid;gap:12px;justify-items:center}
+  dialog img{max-width:100%;max-height:78vh;display:block;border:1px solid #ffffff33}
+  dialog figcaption{font-size:16px;max-width:40em;text-align:center}
+  .lb-bar{display:flex;gap:10px}
+  .lb-bar button{font:600 15px var(--display);background:#fff;color:#101820;border:0;padding:10px 16px;border-radius:2px;cursor:pointer}
+  .lb-bar button:hover{background:var(--box);color:var(--on-box)}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.name::before,.name .tag{animation:none}#det{transition:none}.frame{transition:none}}
 </style>
 </head>
 <body>
@@ -101,6 +137,7 @@
 
 <nav class="top" aria-label="Secciones">
   <a href="#proyectos">Proyectos</a><a href="#habilidades">Habilidades</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a>
+  <button class="det-toggle" id="dettoggle" aria-pressed="true" title="Muestra un recuadro de detección sobre lo que apuntas">Detector</button>
 </nav>
 
 <header class="hero">
@@ -117,7 +154,14 @@
 <section id="proyectos">
   <div class="sec">
     <h2>Proyectos</h2>
-    <div class="frames" id="projects"></div>
+    <div>
+      <div class="filter">
+        <p class="hint">Elige una tecnología y te muestro en qué proyectos la usé.</p>
+        <div class="chips" id="chips"></div>
+        <p class="state" id="state" aria-live="polite"></p>
+      </div>
+      <div class="frames" id="projects"></div>
+    </div>
   </div>
 </section>
 
@@ -127,6 +171,7 @@
     <dl>
       <div class="row"><dt>Lenguajes</dt><dd>Python, JavaScript, Java, SQL, HTML, CSS</dd></div>
       <div class="row"><dt>Web y backend</dt><dd>React, Next.js, FastAPI, WordPress, PostgreSQL</dd></div>
+      <div class="row"><dt>IoT y robótica</dt><dd>ESP32, Arduino, C++, servomotores, sensores, SketchUp, Tinkercad</dd></div>
       <div class="row"><dt>IA y datos</dt><dd>YOLO, Gradio, Ollama, Whisper</dd></div>
       <div class="row"><dt>Herramientas</dt><dd>Git y GitHub, Docker, AWS (EC2, EBS), Hugging Face, OpenAPI, Trello</dd></div>
       <div class="row"><dt>Seguridad y práctica</dt><dd>DevSecOps, modelado de amenazas, trabajo en equipo</dd></div>
@@ -161,6 +206,9 @@
   </div>
 </section>
 
+<div id="det" aria-hidden="true"><span></span></div>
+<dialog id="lb" aria-label="Imagen ampliada"><figure><img alt=""><figcaption></figcaption><div class="lb-bar"><button id="lbprev">Anterior</button><button id="lbnext">Siguiente</button><button id="lbclose">Cerrar</button></div></figure></dialog>
+
 <footer>© <span id="y"></span> Antonia Moya</footer>
 </div>
 
@@ -181,34 +229,34 @@ const PROYECTOS = [
     desc: "Proyecto de IoT en equipo (3 personas). Un basurero para el hogar que detecta residuos livianos, como papeles y envoltorios, y los recoge con un brazo robótico de pinza triple. Un ESP32 hace de cerebro; el sensor ultrasónico HC-SR04 detecta la basura y un sensor ToF mide el nivel de llenado. Simulamos la lógica en Tinkercad, programé el brazo del ESP32 con control por monitor serial y diseñamos el prototipo 3D en SketchUp. También calculamos el costo por unidad (cerca de $40.000) y una proyección comercial.",
     imgs: IMGS_SMARTBIN,
     nota: "Las imágenes del hogar son renders conceptuales hechos con IA. Las vistas en gris son el prototipo 3D.",
-    tech: "ESP32, Arduino, C++, servomotores, sensores, SketchUp, Tinkercad"
+    tech: ["ESP32","Arduino","C++","Servomotores","Sensores","SketchUp","Tinkercad"]
   },
   {
     clase: "ia · visión",
     titulo: "Detector de casco de seguridad",
     desc: "Modelo YOLO entrenado para detectar si una persona usa casco en una obra. Tiene demo interactiva en Gradio, publicada como Space de Hugging Face. Lo reentrenamos con particiones sin duplicados para que la evaluación sea más honesta.",
-    tech: "Python, YOLO, Gradio, Hugging Face",
+    tech: ["Python","YOLO","Gradio","Hugging Face"],
     repo: "https://github.com/Anto-boop/detector-de-cascos-de-seguridad"
   },
   {
     clase: "asistente · ia",
     titulo: "Keko, un asistente personal para el PC",
     desc: "Asistente tipo Jarvis que corre en mi computador, con interfaz propia y voz 100% local (Whisper y Kokoro). Tiene un selector de motores de IA para no depender de un solo proveedor, usa herramientas del sistema y se puede controlar desde el celular.",
-    tech: "Python, Ollama, Whisper, Kokoro",
+    tech: ["Python","Ollama","Whisper","Kokoro"],
     repo: "https://github.com/Anto-boop/keko"
   },
   {
     clase: "ia · salud",
     titulo: "MediTriage",
     desc: "Plataforma de triage clínico asistido por IA que clasifica pacientes en niveles ESI 1 a 5. En el equipo trabajé en IA y datos: los schemas de la API (OpenAPI), el diseño de datos sin información personal hacia el LLM y la parte de IA responsable.",
-    tech: "Python, FastAPI, OpenAPI, arquitectura C4",
+    tech: ["Python","FastAPI","OpenAPI"],
     repo: "https://github.com/triageops-ts/Equipo---MediTriage"
   },
   {
     clase: "web", ancho: "small",
     titulo: "Sitio web en WordPress",
     desc: "Diseño y creación de una página web completa en WordPress.",
-    tech: "WordPress"
+    tech: ["WordPress"]
   }
 ];
 /* ====== FIN DE LA PARTE EDITABLE ====== */
@@ -221,15 +269,79 @@ const m = document.getElementById("mail");
 m.href = "mailto:" + PERFIL.correo; m.textContent = PERFIL.correo;
 document.getElementById("y").textContent = new Date().getFullYear();
 
-document.getElementById("projects").innerHTML = PROYECTOS.map(p => `
-  <article class="frame ${p.ancho || ""}">
+const cont = document.getElementById("projects");
+cont.innerHTML = PROYECTOS.map((p, n) => `
+  <article class="frame ${p.ancho || ""}" data-i="${n}" data-det="proyecto · ${esc(p.clase)}">
     <span class="cls">${esc(p.clase)}</span>
     <h3>${esc(p.titulo)}</h3>
     <p>${esc(p.desc)}</p>
-    ${p.imgs ? `<div class="shots">${p.imgs.map(i => `<img src="${i.src}" alt="${esc(i.alt)}" loading="lazy">`).join("")}</div><p class="note">${esc(p.nota || "")}</p>` : ""}
-    <p class="stack">${esc(p.tech)}</p>
+    ${p.imgs ? `<div class="shots">${p.imgs.map((im, k) => `<button type="button" data-lb="${k}" aria-label="Ampliar: ${esc(im.alt)}"><img src="${im.src}" alt="${esc(im.alt)}" loading="lazy"></button>`).join("")}</div><p class="note">${esc(p.nota || "")}</p>` : ""}
+    <p class="stack">${p.tech.map(esc).join(", ")}</p>
     ${p.repo || p.demo ? `<div>${p.repo ? `<a class="go" href="${p.repo}" target="_blank" rel="noopener">Ver código</a>` : ""}${p.demo ? `<a class="go" href="${p.demo}" target="_blank" rel="noopener">Ver demo</a>` : ""}</div>` : ""}
   </article>`).join("");
+
+/* filtro por tecnología */
+const frames = [...cont.querySelectorAll(".frame")];
+const count = {};
+PROYECTOS.forEach(p => p.tech.forEach(t => count[t] = (count[t] || 0) + 1));
+const techs = Object.keys(count);
+const chips = document.getElementById("chips"), state = document.getElementById("state");
+chips.innerHTML = techs.map(t => `<button type="button" class="chip" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+function filtrar(t) {
+  chips.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", String(c.dataset.t === t)));
+  let n = 0;
+  frames.forEach((f, i) => {
+    const ok = !t || PROYECTOS[i].tech.includes(t);
+    f.classList.toggle("dim", !ok); f.classList.toggle("hit", !!t && ok); if (ok) n++;
+  });
+  state.innerHTML = t ? `${esc(t)}: ${n} ${n === 1 ? "proyecto" : "proyectos"}. <button type="button" class="clear" id="clear">Quitar filtro</button>` : "";
+  const c = document.getElementById("clear"); if (c) c.onclick = () => filtrar(null);
+}
+chips.addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  filtrar(b.getAttribute("aria-pressed") === "true" ? null : b.dataset.t);
+});
+
+/* imágenes ampliables */
+const lb = document.getElementById("lb"), lbImg = lb.querySelector("img"), lbCap = lb.querySelector("figcaption");
+const galeria = PROYECTOS.find(p => p.imgs).imgs; let gi = 0;
+function ver(k) { gi = (k + galeria.length) % galeria.length; lbImg.src = galeria[gi].src; lbImg.alt = galeria[gi].alt; lbCap.textContent = galeria[gi].alt; }
+cont.addEventListener("click", e => { const b = e.target.closest("[data-lb]"); if (b) { ver(+b.dataset.lb); lb.showModal(); } });
+document.getElementById("lbprev").onclick = () => ver(gi - 1);
+document.getElementById("lbnext").onclick = () => ver(gi + 1);
+document.getElementById("lbclose").onclick = () => lb.close();
+lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+lb.addEventListener("keydown", e => { if (e.key === "ArrowLeft") ver(gi - 1); if (e.key === "ArrowRight") ver(gi + 1); });
+
+/* detector: un recuadro sigue al cursor y nombra lo que toca */
+const det = document.getElementById("det"), detLbl = det.querySelector("span"), tog = document.getElementById("dettoggle");
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let detOn = matchMedia("(hover:hover)").matches && !reduce, raf = 0;
+tog.setAttribute("aria-pressed", String(detOn));
+tog.onclick = () => { detOn = !detOn; tog.setAttribute("aria-pressed", String(detOn)); if (!detOn) det.style.opacity = 0; };
+const OBJ = ".frame, .row dd, .list li, .mail, .btn, .chip, h2";
+const nombre = el => el.dataset.det || (el.matches(".row dd") ? "habilidades" : el.matches(".list li") ? "formación" : el.matches(".mail") ? "contacto" : el.matches(".btn") ? "botón" : el.matches(".chip") ? "tecnología" : "sección");
+document.addEventListener("pointermove", e => {
+  if (!detOn || e.pointerType !== "mouse" || raf) return;
+  raf = requestAnimationFrame(() => {
+    raf = 0;
+    const el = e.target.closest && e.target.closest(OBJ);
+    if (!el) { det.style.opacity = 0; return; }
+    const r = el.getBoundingClientRect(), pad = 5;
+    det.style.opacity = 1;
+    det.style.width = (r.width + pad * 2) + "px"; det.style.height = (r.height + pad * 2) + "px";
+    det.style.transform = `translate(${r.left - pad}px, ${r.top - pad}px)`;
+    detLbl.textContent = nombre(el);
+  });
+});
+document.addEventListener("pointerleave", () => det.style.opacity = 0);
+
+/* sección activa en el menú */
+const links = [...document.querySelectorAll(".top a")];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin: "-40% 0px -55% 0px" });
+document.querySelectorAll("section[id]").forEach(s => io.observe(s));
 </script>
 </body>
 </html>
