@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1a1046">
+<title>Antonia Moya · Portafolio (diseño Editorial)</title>
+<style>
+  :root{--deep:#150c3d;--deep2:#241468;--paper:#f6f3ff;--ink:#17123a;--mut:#5d5a86;--v:#7c5cff;--c:#22d3ee;--lil:#d9d0ff;--line:#d8d2f0;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:60px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--c);outline-offset:3px}
+  h1,h2,h3,p{margin:0}
+  .nav{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;align-items:center;gap:22px;padding:14px clamp(18px,4vw,48px);mix-blend-mode:normal;background:#150c3dee;backdrop-filter:blur(10px);color:#fff}
+    .nav .lg{font:italic 700 20px var(--serif);text-decoration:none;margin-right:auto}
+  .nav a.l{font-size:14px;text-decoration:none;opacity:.85}.nav a.l:hover{opacity:1}
+  .nav .cta{font-weight:700;font-size:14px;background:#fff;color:var(--deep);text-decoration:none;padding:8px 16px;border-radius:999px}
+  @media (max-width:760px){.nav a.l{display:none}}
+  .prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,var(--v),var(--c));z-index:50}
+
+  /* portada */
+  .cover{min-height:100svh;background:radial-gradient(1000px 600px at 85% 20%,#4a2fb8 0%,transparent 60%),radial-gradient(800px 500px at 0% 100%,#0b6f86 0%,transparent 55%),var(--deep);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:90px clamp(18px,5vw,64px) 40px;position:relative;overflow:hidden}
+  .cover .idx{position:absolute;right:clamp(18px,5vw,64px);top:92px;text-align:right;font-size:13.5px;opacity:.8;line-height:1.9}
+  .cover .idx a{display:block;text-decoration:none}.cover .idx a:hover{color:var(--c)}
+  .cover h1{font:italic 400 clamp(70px,17vw,250px)/.86 var(--serif);letter-spacing:-.04em}
+  .cover h1 span{display:block;font-style:normal;font-weight:700;margin-left:.6em}
+  .cover .row{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:end;margin-top:34px;padding-top:24px;border-top:1px solid #ffffff3a}
+  @media (max-width:820px){.cover .row{grid-template-columns:1fr}.cover .idx{display:none}}
+  .cover .tg{font:italic 400 clamp(24px,3.4vw,40px)/1.15 var(--serif)}
+  .cover .tg b{font-style:normal;color:var(--c)}
+  .cover .in{opacity:.85;max-width:34em}
+  .pill{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:13.5px;border:1px solid #ffffff44;border-radius:999px;padding:6px 14px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:#34d399}
+  .cue{font-size:13px;opacity:.7;margin-top:20px}
+
+  /* secciones */
+  .wrap{padding:clamp(64px,10vw,130px) clamp(18px,5vw,64px)}
+  .kick{font:italic 400 18px var(--serif);color:var(--v);margin-bottom:10px}
+  h2.big{font:400 clamp(40px,7vw,96px)/.98 var(--serif);letter-spacing:-.035em}
+  h2.big i{color:var(--v)}
+  .rule{border:0;border-top:1px solid var(--line);margin:0}
+  /* necesidades */
+  .nec{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);margin-top:44px}
+  @media (max-width:900px){.nec{grid-template-columns:1fr 1fr}}@media (max-width:540px){.nec{grid-template-columns:1fr}}
+  .nec a{display:flex;flex-direction:column;gap:14px;padding:22px 20px 26px 0;text-decoration:none;border-bottom:1px solid var(--line);min-height:240px}
+  .nec small{font-size:13px;color:var(--mut)}
+  .nec p{font:italic 400 21px/1.3 var(--serif)}
+  .nec b{margin-top:auto;font:700 26px var(--serif);letter-spacing:-.02em}
+  .nec a:hover b{color:var(--v)}
+  /* proyectos: deslizamiento horizontal */
+  .ph{padding:clamp(64px,8vw,110px) clamp(18px,5vw,64px) 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;background:var(--paper)}
+  .hint{font-size:14px;color:var(--mut)}
+  .rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;background:var(--deep);color:#fff}
+  .rail::-webkit-scrollbar{display:none}
+  .pan{flex:0 0 100%;scroll-snap-align:start;min-height:min(86vh,820px);padding:clamp(34px,5vw,64px) clamp(18px,5vw,64px) 60px;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,64px);align-content:start;position:relative}
+  @media (max-width:900px){.pan{grid-template-columns:1fr;min-height:0}}
+  .pan:nth-child(even){background:var(--deep2)}
+  .pn{font:italic 400 clamp(90px,15vw,200px)/.8 var(--serif);color:#ffffff1c;position:absolute;right:clamp(18px,5vw,64px);top:20px;pointer-events:none}
+  .pan .cat{font-size:13.5px;color:var(--c);margin-bottom:12px}
+  .pan h3{font:400 clamp(34px,4.8vw,64px)/1.02 var(--serif);letter-spacing:-.03em;margin-bottom:20px}
+  .pan .lead{opacity:.86;max-width:34em}
+  .tech{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 0;padding:0;list-style:none}
+  .tech li{font-size:13px;border:1px solid #ffffff3a;border-radius:999px;padding:4px 12px}
+  .st{display:grid;gap:0;margin-top:26px;border-top:1px solid #ffffff2e}
+  .st div{display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:baseline;padding:12px 0;border-bottom:1px solid #ffffff2e}
+  .st b{font:400 clamp(26px,3vw,36px) var(--serif);letter-spacing:-.02em;color:#fff}
+  .st b small{font:italic 400 15px var(--serif);opacity:.7;margin-left:5px}
+  .st span{font-size:14px;opacity:.75}
+  .lk{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+  .lk a{font-weight:700;font-size:14.5px;padding:10px 18px;border-radius:999px;background:#fff;color:var(--deep);text-decoration:none}
+  .lk a+a{background:transparent;color:#fff;border:1px solid #ffffff55}
+  .ph2{display:grid;gap:12px;align-content:start}
+  .ph2.g{grid-template-columns:1fr 1fr}
+  .ph2 button{all:unset;cursor:zoom-in;display:block;border-radius:6px;overflow:hidden;background:#0000004d}
+  .ph2 button:focus-visible{outline:3px solid var(--c)}
+  .ph2 img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover}.ph2.one img{aspect-ratio:auto}
+  .ph2 p{grid-column:1/-1;font-size:12.5px;opacity:.65}
+  .ph2.empty{display:flex;align-items:center;justify-content:center;border:1px dashed #ffffff30;border-radius:6px;min-height:260px;font:italic 400 28px/1.2 var(--serif);opacity:.5;text-align:center;padding:30px}
+  .dots{display:flex;gap:8px;justify-content:center;align-items:center;padding:16px;background:var(--deep);color:#fff}
+  .dots button{all:unset;cursor:pointer;font-size:13.5px;padding:6px 14px;border-radius:999px;border:1px solid #ffffff33;opacity:.7}
+  .dots button.on{background:#fff;color:var(--deep);opacity:1}
+  .dots{flex-wrap:wrap}
+  /* conocimientos */
+  .sk{columns:2;column-gap:60px;margin-top:40px}
+  @media (max-width:700px){.sk{columns:1}}
+  .sk div{break-inside:avoid;padding:20px 0;border-top:1px solid var(--ink)}
+  .sk h3{font:400 30px var(--serif);letter-spacing:-.02em}
+  .sk p{color:var(--mut);font-size:14.5px;margin:2px 0 10px}
+  .sk ul{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+  .sk li{font-size:13.5px;font-weight:600;padding:4px 12px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+  /* trayectoria */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);margin-top:40px;background:var(--lil);margin-left:calc(-1*clamp(18px,5vw,64px));margin-right:calc(-1*clamp(18px,5vw,64px));padding:clamp(40px,6vw,80px) clamp(18px,5vw,64px)}
+  @media (max-width:800px){.two{grid-template-columns:1fr}}
+  .two h3{font:italic 400 24px var(--serif);color:var(--v);margin-bottom:12px}
+  .it{padding:14px 0;border-top:1px solid #17123a33}
+  .it small{color:var(--mut);font-size:13px}.it b{display:block;font:400 24px var(--serif)}.it span{color:var(--mut);font-size:15px}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:13.5px;font-weight:600;padding:5px 13px;border-radius:999px;background:#fff}
+  /* contacto */
+  .end{background:var(--deep);color:#fff;text-align:center;padding:clamp(80px,12vw,150px) clamp(18px,5vw,64px) 60px}
+  .end h2{font:italic 400 clamp(48px,10vw,150px)/.92 var(--serif);letter-spacing:-.04em}
+  .end h2 b{font-style:normal;color:var(--c);font-weight:700}
+  .end .m{display:inline-block;margin-top:34px;font:400 clamp(22px,4vw,44px) var(--serif);text-decoration:none;border-bottom:2px solid var(--c)}
+  .end .lk{justify-content:center;margin-top:30px}
+  .end small{display:block;margin-top:60px;opacity:.55;font-size:13px}
+  dialog{border:0;background:transparent;padding:0;max-width:min(94vw,1100px);color:#fff}
+  dialog::backdrop{background:#0a0620ee}
+  dialog img{max-width:100%;max-height:80vh;display:block;border-radius:6px}
+  dialog p{text-align:center;font-size:14px;margin-top:8px}
+  dialog button{font:600 13px var(--sans);margin-top:8px;background:#ffffff22;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:8px 16px;cursor:pointer}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header class="nav"><a class="lg" href="#top">Antonia Moya</a><a class="l" href="#proyectos">Proyectos</a><a class="l" href="#conocimientos">Conocimientos</a><a class="l" href="#trayectoria">Trayectoria</a><a class="l" href="#contacto">Contacto</a><a class="cta" id="mailTop" href="#">Escribirme</a></header>
+
+<section class="cover" id="top">
+  <h1>Antonia<span>Moya.</span></h1>
+  <div class="row">
+    <p class="tg" id="tg"></p>
+    <div><p class="in" id="in"></p><span class="pill"><i></i><span id="est"></span></span><p class="cue">Desliza hacia abajo ↓</p></div>
+  </div>
+</section>
+
+<section class="wrap" id="inicio">
+  <p class="kick">Cuatro ideas, cuatro proyectos</p>
+  <h2 class="big">De la necesidad<br>a <i>la solución.</i></h2>
+  <div class="nec" id="nec"></div>
+</section>
+
+<div class="ph" id="proyectos"><div><p class="kick">Proyectos</p><h2 class="big">Lo que he <i>construido.</i></h2></div><p class="hint">Desliza hacia el lado, o usa las flechas ← →</p></div>
+<div class="rail" id="rail" tabindex="0" aria-label="Proyectos, deslizar horizontalmente"></div>
+<div class="dots" id="dots"></div>
+
+<section class="wrap" id="conocimientos">
+  <p class="kick">Conocimientos</p><h2 class="big">Con qué <i>trabajo.</i></h2><div class="sk" id="sk"></div>
+</section>
+
+<section class="wrap" id="trayectoria" style="padding-bottom:0">
+  <p class="kick">Trayectoria</p><h2 class="big">Aprender <i>haciendo.</i></h2>
+  <div class="two" id="two"></div>
+</section>
+
+<section class="end" id="contacto">
+  <h2>Busco mi<br><b>práctica profesional.</b></h2>
+  <a class="m" id="mail" href="#"></a>
+  <div class="lk" id="lk"></div>
+  <small>© <span id="y"></span> Antonia Moya · diseño «Editorial»</small>
+</section>
+<dialog id="lb"><img alt=""><p></p><button id="lbx">Cerrar</button></dialog>
+
+<script src="datos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$("tg").innerHTML = esc(D.tagline).replace("algo útil.", "<b>algo útil.</b>");
+$("in").textContent = D.intro; $("est").textContent = D.estado;
+$("mailTop").href = "mailto:" + D.correo; $("mail").href = "mailto:" + D.correo; $("mail").textContent = D.correo; $("y").textContent = new Date().getFullYear();
+$("lk").innerHTML = `<a href="${D.cv}" target="_blank" rel="noopener">Descargar currículum</a><a href="${D.github}" target="_blank" rel="noopener">GitHub</a><a href="${D.linkedin}" target="_blank" rel="noopener">LinkedIn</a>`;
+
+$("nec").innerHTML = D.necesidades.map((n, i) => `<a href="#pan-${n.id}" data-go="${n.id}"><small>0${i + 1} · la necesidad</small><p>“${esc(n.n)}”</p><b>${esc(n.p)} →</b></a>`).join("");
+
+const rail = $("rail");
+rail.innerHTML = D.proyectos.map((p, i) => {
+  const imgs = p.imgs.length
+    ? `<div class="ph2 ${p.imgs.length > 1 ? "g" : "one"}">${p.imgs.map((m, k) => `<button type="button" data-p="${i}" data-k="${k}" aria-label="Ampliar: ${esc(m.alt)}"><img src="${m.src}" alt="${esc(m.alt)}" loading="lazy"></button>`).join("")}${p.nota ? `<p>${esc(p.nota)}</p>` : ""}</div>`
+    : `<div class="ph2 empty"><span>${esc(p.nombre)}</span></div>`;
+  return `<article class="pan" id="pan-${p.id}" aria-label="${esc(p.nombre)}"><span class="pn" aria-hidden="true">0${i + 1}</span>
+  <div><p class="cat">${esc(p.cat)}</p><h3>${esc(p.titular)}</h3><p class="lead">${esc(p.lead)}</p>
+  <ul class="tech">${p.tech.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  ${p.stats.length ? `<div class="st">${p.stats.map(s => `<div><b>${esc(s.n)}${s.u ? `<small>${esc(s.u)}</small>` : ""}</b><span>${esc(s.l)}: ${esc(s.d)}</span></div>`).join("")}</div>` : ""}
+  ${p.links.length ? `<div class="lk">${p.links.map(l => `<a href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("")}</div>` : ""}</div>${imgs}</article>`;
+}).join("");
+
+const dots = $("dots");
+dots.innerHTML = D.proyectos.map((p, i) => `<button type="button" data-i="${i}">0${i + 1} ${esc(p.nombre)}</button>`).join("");
+const goTo = i => rail.scrollTo({ left: rail.clientWidth * i, behavior: reduce ? "auto" : "smooth" });
+dots.addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) goTo(+b.dataset.i); });
+const mark = () => { const i = Math.round(rail.scrollLeft / rail.clientWidth); [...dots.children].forEach((b, j) => b.classList.toggle("on", j === i)); };
+rail.addEventListener("scroll", mark, { passive: true }); mark();
+rail.addEventListener("keydown", e => { const i = Math.round(rail.scrollLeft / rail.clientWidth); if (e.key === "ArrowRight") { e.preventDefault(); goTo(Math.min(i + 1, D.proyectos.length - 1)); } if (e.key === "ArrowLeft") { e.preventDefault(); goTo(Math.max(i - 1, 0)); } });
+$("nec").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (!a) return; e.preventDefault(); const i = D.proyectos.findIndex(p => p.id === a.dataset.go); document.getElementById("rail").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); setTimeout(() => goTo(i), reduce ? 0 : 450); });
+
+$("sk").innerHTML = D.skills.map(s => `<div><h3>${esc(s.t)}</h3><p>${esc(s.sm)}</p><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+$("two").innerHTML = `<div><h3>Formación y experiencia</h3>${[...D.formacion, ...D.experiencia].map(f => `<div class="it"><small>${esc(f.f)}</small><b>${esc(f.t)}</b><span>${esc(f.o)}</span></div>`).join("")}
+<h3 style="margin-top:28px">Competencias</h3><div class="chips">${D.competencias.map(c => `<span>${esc(c)}</span>`).join("")}</div></div>
+<div><h3>Certificaciones</h3>${D.certs.map(c => `<div class="it"><small>${esc(c.o)} · ${esc(c.f)}</small><b>${esc(c.t)}</b>${c.u ? `<a href="${c.u}" target="_blank" rel="noopener" style="font-size:14px;font-weight:600">Ver credencial</a>` : ""}</div>`).join("")}</div>`;
+
+const lb = $("lb");
+rail.addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; const m = D.proyectos[+b.dataset.p].imgs[+b.dataset.k]; lb.querySelector("img").src = m.src; lb.querySelector("img").alt = m.alt; lb.querySelector("p").textContent = m.alt; lb.showModal(); });
+$("lbx").onclick = () => lb.close(); lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+addEventListener("scroll", () => { const h = document.documentElement; $("prog").style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + "%"; }, { passive: true });
+</script>
+</body>
+</html>

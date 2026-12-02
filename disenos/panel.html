@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f1f4fb">
+<title>Antonia Moya · Portafolio (diseño Panel)</title>
+<style>
+  :root{--bg:#eef1fa;--card:#fff;--ink:#101533;--mut:#5a6489;--line:#e1e6f5;--v:#6a4cff;--v2:#8d78ff;--c:#0fa3c0;--ok:#16a679;
+    --grad:linear-gradient(120deg,#6a4cff,#22b8d8);--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;--r:24px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:var(--v)}
+  :focus-visible{outline:3px solid var(--c);outline-offset:3px;border-radius:10px}
+  h1,h2,h3,p{margin:0}
+  .app{position:sticky;top:0;z-index:30;background:#eef1fadd;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .app div{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:6px}
+  .app .lg{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;margin-right:auto;text-decoration:none;color:var(--ink)}
+  .mono{width:34px;height:34px;border-radius:11px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+  .app a.l{color:var(--mut);text-decoration:none;font-size:14.5px;font-weight:600;padding:8px 12px;border-radius:10px}
+  .app a.l:hover{background:#fff;color:var(--ink)}
+  .app .cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:12px;margin-left:6px}
+  @media (max-width:760px){.app a.l{display:none}}
+  main{max-width:1180px;margin:0 auto;padding:26px 22px 90px}
+  .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+  .t{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:0 16px 40px -30px rgba(40,50,120,.35)}
+  .s8{grid-column:span 8}.s4{grid-column:span 4}.s6{grid-column:span 6}.s3{grid-column:span 3}.s12{grid-column:span 12}.s5{grid-column:span 5}.s7{grid-column:span 7}
+  @media (max-width:980px){.s8,.s4,.s6,.s5,.s7{grid-column:span 12}.s3{grid-column:span 6}}
+  @media (max-width:520px){.s3{grid-column:span 12}}
+  .me{display:flex;gap:22px;align-items:flex-start;background:linear-gradient(135deg,#fff 40%,#f0ecff)}
+  .av{flex:none;width:92px;height:92px;border-radius:30px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:36px;font-weight:800;letter-spacing:-.04em;box-shadow:0 18px 30px -16px #6a4cff}
+  @media (max-width:560px){.me{flex-direction:column}}
+  .me h1{font-size:clamp(34px,5.4vw,58px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+  .me .tg{font-size:clamp(18px,2.2vw,23px);font-weight:700;margin-top:10px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:-.02em}
+  .me .in{color:var(--mut);margin-top:12px;max-width:36em}
+  .pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--mut);background:#f3f5fc;border:1px solid var(--line);padding:7px 14px;border-radius:999px;margin-top:16px}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #16a67922}
+  .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .btn{display:inline-block;font:700 14.5px var(--sans);padding:11px 18px;border-radius:13px;text-decoration:none;background:var(--ink);color:#fff;border:0;cursor:pointer}
+  .btn.o{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn.v{background:var(--v)}
+  .lab{font-size:13px;font-weight:700;color:var(--mut);margin-bottom:10px}
+  .nd{font-size:clamp(18px,2vw,21px);font-weight:700;letter-spacing:-.02em;line-height:1.3;min-height:5.2em}
+  .nd2{font-size:30px;font-weight:800;letter-spacing:-.04em;margin:6px 0 4px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .tabs button{font:600 12.5px var(--sans);padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+  .tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .num{font-size:clamp(44px,5vw,64px);font-weight:800;letter-spacing:-.05em;line-height:1}
+  .num small{display:block;font-size:.3em;color:var(--mut);letter-spacing:-.01em;margin-top:6px;font-weight:700}
+  .sub{color:var(--mut);font-size:14.5px;margin-top:6px}
+  .sec{display:flex;align-items:baseline;justify-content:space-between;margin:46px 4px 16px}
+  .sec h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.04em}
+  .sec span{color:var(--mut);font-size:14px}
+  .pc{display:flex;flex-direction:column;padding:0;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+  .pc:hover{transform:translateY(-4px);box-shadow:0 26px 50px -28px rgba(60,50,160,.5)}
+  .pc .th{height:170px;position:relative;display:grid;place-items:center;overflow:hidden;color:#fff;font-size:54px;font-weight:800;letter-spacing:-.05em}
+  .pc .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+  .pc .bd{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .badge{align-self:flex-start;font-size:12px;font-weight:700;color:var(--v);background:#efeaff;padding:4px 10px;border-radius:999px}
+  .pc h3{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.2}
+  .pc .ch{display:flex;gap:6px;flex-wrap:wrap}
+  .pc .ch span{font-size:12px;font-weight:600;color:var(--mut);background:#f3f5fc;padding:3px 9px;border-radius:999px}
+  .pc .more{margin-top:auto;font-weight:700;font-size:14px;color:var(--v)}
+  .g0{background:linear-gradient(135deg,#6a4cff,#22b8d8)}.g1{background:linear-gradient(135deg,#0fa3c0,#34d399)}.g2{background:linear-gradient(135deg,#4c3bd6,#a58bff)}.g3{background:linear-gradient(135deg,#16a679,#22b8d8)}.g4{background:linear-gradient(135deg,#3b4573,#6b78b0)}
+  .sk h3{font-size:22px;font-weight:800;letter-spacing:-.03em}.sk .m{color:var(--mut);font-size:14px;margin:2px 0 12px}
+  .sk ul,.cl{list-style:none;margin:0;padding:0;display:flex;gap:6px;flex-wrap:wrap}
+  .sk li,.cl li{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:#f3f5fc;border:1px solid var(--line)}
+  .tl{margin:0;padding:0;list-style:none}
+  .tl li{display:grid;grid-template-columns:104px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+  .tl li:first-child{border-top:0;padding-top:4px}
+  .tl small{color:var(--v);font-weight:700;font-size:13px}.tl b{display:block}.tl span{color:var(--mut);font-size:14.5px}
+  .cert{display:flex;flex-direction:column;padding:12px 0;border-top:1px solid var(--line)}.cert:first-of-type{border-top:0}
+  .cert b{font-size:15.5px}.cert span{color:var(--mut);font-size:13.5px}
+  .ct{background:var(--grad);color:#fff;border:0;display:flex;flex-direction:column;gap:6px}
+  .ct h2{font-size:clamp(30px,5vw,54px);font-weight:800;letter-spacing:-.045em;line-height:1.04}
+  .ct p{opacity:.92;max-width:34em}
+  .ct .acts .btn{background:#fff;color:var(--ink)}.ct .acts .btn.o{background:#ffffff26;color:#fff;border-color:#ffffff55}
+  footer{text-align:center;color:var(--mut);font-size:13.5px;padding:10px 0 30px}
+  dialog{border:0;padding:0;border-radius:28px;max-width:min(94vw,880px);width:100%;max-height:92vh;background:#fff;color:var(--ink);box-shadow:0 50px 120px -30px rgba(10,10,50,.6)}
+  dialog::backdrop{background:#0b0f2acc;backdrop-filter:blur(6px)}
+  .dl{padding:30px clamp(20px,4vw,40px) 34px;overflow:auto;max-height:92vh}
+  .dl h2{font-size:clamp(28px,4.4vw,44px);font-weight:800;letter-spacing:-.045em;line-height:1.06;margin:12px 0}
+  .dl .lead{color:var(--mut);font-size:17px}
+  .x{position:absolute;right:16px;top:16px;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+  .ds{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+  @media (max-width:600px){.ds{grid-template-columns:1fr}}
+  .ds div{background:#f5f7fd;border:1px solid var(--line);border-radius:18px;padding:16px}
+  .ds small{font-weight:700;color:var(--mut);font-size:12.5px}.ds b{display:block;font-size:28px;letter-spacing:-.04em;margin:2px 0}.ds span{font-size:13.5px;color:var(--mut)}
+  .di{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:20px}
+  .di.one{grid-template-columns:1fr}.di img{width:100%;border-radius:14px;display:block;border:1px solid var(--line)}
+  .nota{font-size:13px;color:var(--mut);margin-top:8px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc{transition:none}}
+</style>
+</head>
+<body>
+<header class="app"><div>
+  <a class="lg" href="#top"><span class="mono">AM</span>Antonia Moya</a>
+  <a class="l" href="#proyectos">Proyectos</a><a class="l" href="#conocimientos">Conocimientos</a><a class="l" href="#trayectoria">Trayectoria</a><a class="l" href="#contacto">Contacto</a>
+  <a class="cta" id="mailTop" href="#">Escribirme</a>
+</div></header>
+<main id="top">
+  <div class="grid" id="inicio"></div>
+  <div class="sec" id="proyectos"><h2>Proyectos</h2><span>Toca una tarjeta para ver el detalle</span></div>
+  <div class="grid" id="pg"></div>
+  <div class="sec" id="conocimientos"><h2>Conocimientos</h2></div>
+  <div class="grid" id="sg"></div>
+  <div class="sec" id="trayectoria"><h2>Trayectoria</h2></div>
+  <div class="grid" id="tg"></div>
+  <div class="grid" style="margin-top:18px" id="contacto"></div>
+</main>
+<footer>© <span id="y"></span> Antonia Moya · diseño «Panel»</footer>
+<dialog id="dg" aria-label="Detalle del proyecto"></dialog>
+
+<script src="datos.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const links = (a, c) => a.map((l, k) => `<a class="btn ${k ? "o" : "v"}" href="${l.u}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join("");
+
+$("inicio").innerHTML = `
+<article class="t me s8"><div class="av" aria-hidden="true">AM</div><div>
+  <h1>${esc(D.nombre)}</h1><p class="tg">${esc(D.tagline)}</p><p class="in">${esc(D.intro)}</p>
+  <span class="pill"><i></i>${esc(D.estado)}</span>
+  <div class="acts"><a class="btn" href="#proyectos">Ver proyectos</a><a class="btn o" href="${D.cv}" target="_blank" rel="noopener">Currículum</a><a class="btn o" href="${D.github}" target="_blank" rel="noopener">GitHub</a><a class="btn o" href="${D.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div>
+</div></article>
+<article class="t s4"><p class="lab">De la necesidad a la solución</p><p class="nd" id="nd"></p><p class="nd2" id="np"></p><a href="#" id="nl" style="font-weight:700;font-size:14.5px">Ver proyecto</a><div class="tabs" id="nt"></div></article>
+<article class="t s3"><p class="lab">Proyectos</p><p class="num">${D.proyectos.length}</p><p class="sub">IA, IoT, robótica y web.</p></article>
+<article class="t s3"><p class="lab">Certificaciones</p><p class="num">${D.certs.length}</p><p class="sub">AWS y Cisco.</p></article>
+<article class="t s3"><p class="lab">Experiencia</p><p class="num">2022<small>a la fecha</small></p><p class="sub">Negocio familiar.</p></article>
+<article class="t s3"><p class="lab">Me gusta</p><ul class="cl">${D.gustos.map(g => `<li>${esc(g)}</li>`).join("")}</ul></article>`;
+
+$("pg").innerHTML = D.proyectos.map((p, i) => `<button class="pc s4" data-i="${i}" aria-label="Ver detalle de ${esc(p.nombre)}">
+  <span class="th g${i}">${p.imgs.length ? `<img src="${p.imgs[0].src}" alt="">` : esc(p.nombre[0])}</span>
+  <span class="bd"><span class="badge">${esc(p.cat)}</span><h3>${esc(p.titular)}</h3><span class="ch">${p.tech.slice(0, 4).map(t => `<span>${esc(t)}</span>`).join("")}</span><span class="more">Ver detalle</span></span></button>`).join("");
+
+$("sg").innerHTML = D.skills.map(s => `<article class="t sk s3"><h3>${esc(s.t)}</h3><p class="m">${esc(s.sm)}</p><ul>${s.items.map(x => `<li>${esc(x)}</li>`).join("")}</ul></article>`).join("");
+
+$("tg").innerHTML = `
+<article class="t s6"><p class="lab">Formación</p><ul class="tl">${D.formacion.map(f => `<li><small>${esc(f.f)}</small><div><b>${esc(f.t)}</b><span>${esc(f.o)}</span></div></li>`).join("")}</ul>
+  <p class="lab" style="margin-top:22px">Experiencia laboral</p><ul class="tl">${D.experiencia.map(f => `<li><small>${esc(f.f)}</small><div><b>${esc(f.t)}</b><span>${esc(f.o)}</span></div></li>`).join("")}</ul></article>
+<article class="t s6"><p class="lab">Certificaciones</p>${D.certs.map(c => `<div class="cert"><b>${esc(c.t)}</b><span>${esc(c.o)} · ${esc(c.f)}${c.u ? ` · <a href="${c.u}" target="_blank" rel="noopener">ver credencial</a>` : ""}</span></div>`).join("")}
+  <p class="lab" style="margin-top:20px">Competencias</p><ul class="cl">${D.competencias.map(c => `<li>${esc(c)}</li>`).join("")}</ul></article>`;
+
+$("contacto").innerHTML = `<article class="t ct s12"><h2>Busco mi práctica profesional.</h2><p>Si tienes una oportunidad o un proyecto en mente, escríbeme a <b>${esc(D.correo)}</b>.</p>
+<div class="acts"><a class="btn" href="mailto:${D.correo}">Escribirme</a><a class="btn o" href="${D.cv}" target="_blank" rel="noopener">Descargar currículum</a><a class="btn o" href="${D.github}" target="_blank" rel="noopener">GitHub</a><a class="btn o" href="${D.linkedin}" target="_blank" rel="noopener">LinkedIn</a></div></article>`;
+$("mailTop").href = "mailto:" + D.correo; $("y").textContent = new Date().getFullYear();
+
+/* necesidad → solución */
+let ni = 0, tm = null; const nt = $("nt");
+nt.innerHTML = D.necesidades.map((n, k) => `<button type="button" data-n="${k}" aria-pressed="false">${esc(n.p)}</button>`).join("");
+const show = k => { ni = k; $("nd").textContent = D.necesidades[k].n; $("np").textContent = D.necesidades[k].p; $("nl").dataset.id = D.necesidades[k].id;
+  [...nt.children].forEach((b, j) => b.setAttribute("aria-pressed", j === k)); };
+nt.addEventListener("click", e => { const b = e.target.closest("[data-n]"); if (b) { clearInterval(tm); show(+b.dataset.n); } });
+$("nl").addEventListener("click", e => { e.preventDefault(); openP(D.proyectos.findIndex(p => p.id === e.target.dataset.id)); });
+show(0); if (!reduce) tm = setInterval(() => show((ni + 1) % D.necesidades.length), 5200);
+
+/* detalle */
+const dg = $("dg");
+function openP(i) {
+  const p = D.proyectos[i];
+  dg.innerHTML = `<div class="dl"><button class="x" aria-label="Cerrar" id="dx">✕</button><span class="badge">${esc(p.cat)}</span><h2>${esc(p.titular)}</h2><p class="lead">${esc(p.lead)}</p>
+  ${p.stats.length ? `<div class="ds">${p.stats.map(s => `<div><small>${esc(s.l)}</small><b>${esc(s.n)}${s.u ? " <span style='font-size:14px'>" + esc(s.u) + "</span>" : ""}</b><span>${esc(s.d)}</span></div>`).join("")}</div>` : ""}
+  <ul class="cl" style="margin:16px 0">${p.tech.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+  ${p.links.length ? `<div class="acts">${links(p.links)}</div>` : ""}
+  ${p.imgs.length ? `<div class="di ${p.imgs.length === 1 ? "one" : ""}">${p.imgs.map(m => `<img src="${m.src}" alt="${esc(m.alt)}">`).join("")}</div><p class="nota">${esc(p.nota)}</p>` : ""}</div>`;
+  dg.showModal(); $("dx").onclick = () => dg.close(); dg.scrollTop = 0;
+}
+$("pg").addEventListener("click", e => { const b = e.target.closest("[data-i]"); if (b) openP(+b.dataset.i); });
+dg.addEventListener("click", e => { if (e.target === dg) dg.close(); });
+</script>
+</body>
+</html>
