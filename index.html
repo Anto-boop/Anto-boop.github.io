@@ -236,6 +236,8 @@
   .contact h2{font-size:clamp(42px,9vw,104px);font-weight:800;letter-spacing:-.05em;line-height:1}
   .contact p{max-width:30em;margin:22px auto 0;font-size:clamp(18px,2.2vw,22px);color:var(--ink2)}
   .contact .cta-row{margin-top:34px}
+  .contact .mailline{margin-top:18px;font-size:clamp(18px,2.4vw,24px);font-weight:600;color:var(--ink)}
+  .contact .mailline a{color:var(--link-l);text-underline-offset:5px}
   .contact .btn.ghost{color:var(--link-l)}
   footer{background:var(--night);color:var(--on-n2);padding:34px 0 120px;font-size:14px;text-align:center}
   footer a{color:var(--link-n);text-decoration:none}
@@ -575,12 +577,13 @@
     <h2 class="rv">Busco mi<br><span class="g" style="background:linear-gradient(92deg,#5b3df5,#0e9bb8);-webkit-background-clip:text;background-clip:text">práctica profesional.</span></h2>
     <p class="rv">Si tienes una oportunidad o un proyecto en mente, escríbeme.</p>
     <div class="cta-row rv"><a class="btn" id="mail" href="#">Escribirme</a><a class="btn ghost" href="curriculum-antonia-moya.pdf" target="_blank" rel="noopener">Descargar currículum ›</a><a class="btn ghost" id="gh2" href="#" target="_blank" rel="noopener">Ver mi GitHub ›</a></div>
+    <p class="rv mailline">Correo: <a id="mailTxt" href="#"></a></p>
   </div>
 </section>
 
 </main>
 
-<footer><a href="#inicio">Volver arriba ↑</a><br><br>© <span id="y"></span> Antonia Moya</footer>
+<footer><a id="mailFoot" href="#"></a><br><br><a href="#inicio">Volver arriba ↑</a><br><br>© <span id="y"></span> Antonia Moya</footer>
 
 <nav class="dock" id="dock" aria-label="Índice de proyectos">
   <a href="#p1" data-p="p1"><span>01</span>SmartBin</a>
@@ -609,7 +612,8 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 
 $("gh").href = $("gh2").href = PERFIL.github;
 if (PERFIL.linkedin.includes("TU-PERFIL")) $("li").remove(); else $("li").href = PERFIL.linkedin;
-$("mail").href = $("mailTop").href = "mailto:" + PERFIL.correo;
+$("mail").href = $("mailTop").href = $("mailTxt").href = $("mailFoot").href = "mailto:" + PERFIL.correo;
+$("mailTxt").textContent = $("mailFoot").textContent = PERFIL.correo;
 $("y").textContent = new Date().getFullYear();
 
 
