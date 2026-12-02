@@ -84,11 +84,12 @@
 
   /* inicio (versión clara, con necesidad y solución) */
   .hero2{min-height:100svh;display:flex;align-items:center;padding:calc(var(--nav-h) + 56px) 0 90px}
-  .hgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,72px);align-items:center}
+  .hgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,72px);align-items:center}
   @media (max-width:900px){.hgrid{grid-template-columns:1fr}}
-  .hero2 h1{font-size:clamp(40px,6.6vw,88px);font-weight:800;letter-spacing:-.05em;line-height:1.02;color:var(--ink)}
-  .hero2 h1 .g{background:linear-gradient(92deg,#5b3df5,#0e9bb8);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero2 .sub{margin:24px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--ink2);max-width:30em}
+  .hero2 .name{font-size:clamp(46px,10.2vw,132px);white-space:nowrap;font-weight:800;letter-spacing:-.065em;line-height:.95;margin:0 0 clamp(26px,4vw,50px);background:linear-gradient(92deg,#1a1347 0%,#5b3df5 58%,#0e9bb8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero2 .tag{font-size:clamp(28px,3.6vw,46px);font-weight:700;letter-spacing:-.04em;line-height:1.1;color:var(--ink)}
+  .hero2 .tag .g{background:linear-gradient(92deg,#5b3df5,#0e9bb8);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero2 .sub{margin:20px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--ink2);max-width:30em}
   .hero2 .sub b{color:var(--ink);font-weight:600}
   .hero2 .cta-row{justify-content:flex-start;margin:30px 0 26px}
   .hero2 .status-pill{background:#fff;border-color:var(--line-l);color:var(--ink2)}
@@ -280,9 +281,11 @@
 <!-- INICIO -->
 <section class="band light hero2" id="inicio">
   <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
-  <div class="wrap hgrid">
+  <div class="wrap">
+    <h1 class="name rv">Antonia Moya.</h1>
+    <div class="hgrid">
     <div>
-      <h1 class="rv">Detecto una necesidad y construyo <span class="g">algo útil.</span></h1>
+      <p class="tag rv">Detecto una necesidad y construyo <span class="g">algo útil.</span></p>
       <p class="sub rv">Soy Antonia, estudiante de Ingeniería en Informática en la <b>Universidad Bernardo O'Higgins</b>. Me gustan las bases de datos, el software, la IA y la robótica.</p>
       <div class="cta-row rv">
         <a class="btn" href="#proyectos">Ver proyectos</a>
@@ -303,6 +306,7 @@
       </div>
       <div class="n-tabs" id="nTabs" role="group" aria-label="Elegir proyecto"></div>
     </aside>
+    </div>
   </div>
 </section>
 
