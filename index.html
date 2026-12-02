@@ -85,7 +85,6 @@
   /* inicio (versión clara, con necesidad y solución) */
   .hero2{height:100svh;min-height:600px;display:flex;align-items:center;padding:calc(var(--nav-h) + 22px) 0 64px;scroll-snap-align:start}
   html{scroll-snap-type:y proximity}
-  @media (max-width:900px){.hero2{height:auto;min-height:100svh;padding:calc(var(--nav-h) + 36px) 0 90px}}
   .cue{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--ink2);text-decoration:none}
   .cue span{font-size:20px;line-height:1;color:var(--a1);animation:cue 1.6s ease-in-out infinite}
   @keyframes cue{50%{transform:translateY(6px)}}
@@ -265,6 +264,23 @@
   .lb-bar{display:flex;gap:10px}
   .lb-bar button{font:600 14px var(--sans);background:#ffffff1f;color:#fff;border:1px solid #ffffff33;padding:10px 18px;border-radius:999px;cursor:pointer}
 
+  @media (max-width:900px){
+    .hero2{height:auto;min-height:100svh;padding:calc(var(--nav-h) + 14px) 0 60px}
+    .hero2 .name{font-size:clamp(40px,12.4vw,66px);margin-bottom:12px}
+    .hero2 .tag{font-size:clamp(23px,6.6vw,34px)}
+    .hero2 .sub{font-size:16px;margin-top:10px}
+    .hero2 .cta-row{margin:14px 0 0}
+    .hero2 .btn{padding:11px 18px;font-size:14.5px}
+    .hero2 .status-pill,.hero2 .cv-link,.need .n-ar,.need .n-d,.need .n-a{display:none}
+    .hgrid{gap:14px;grid-template-columns:minmax(0,1fr)}
+    .hgrid>*{min-width:0}
+    .need{padding:16px 20px;gap:10px;min-height:0}
+    .n-t{font-size:17px;min-height:3.9em;margin:4px 0 8px}
+    .n-p{font-size:30px;margin:2px 0 0}
+    .n-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .n-tabs button{white-space:nowrap;flex:0 0 auto;padding:7px 12px;font-size:13px}
+  }
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .rv{opacity:1;filter:none;transform:none;transition:none}
@@ -300,7 +316,7 @@
       <div class="cta-row rv">
         <a class="btn" href="#proyectos">Ver proyectos</a>
         <a class="btn ghost" id="gh" href="#" target="_blank" rel="noopener">GitHub ›</a>
-        <a class="btn ghost" href="curriculum-antonia-moya.pdf" target="_blank" rel="noopener">Currículum ›</a>
+        <a class="btn ghost cv-link" href="curriculum-antonia-moya.pdf" target="_blank" rel="noopener">Currículum ›</a>
         <a class="btn ghost" id="li" href="#" target="_blank" rel="noopener">LinkedIn ›</a>
       </div>
       <span class="status-pill rv"><i></i>Disponible para práctica profesional</span>
