@@ -87,7 +87,7 @@ const D = {
   ],
   skills: [
     { t: "Código", sm: "Lenguajes que uso.", items: ["Python", "JavaScript", "Java", "HTML", "CSS"] },
-    { t: "Datos", sm: "Una de las cosas que más me gustan.", items: ["PostgreSQL", "SQL"] },
+    { t: "Datos", sm: "Una de las cosas que más me gustan.", items: ["PostgreSQL", "MySQL", "SQL"] },
     { t: "Web", sm: "Frontend y backend.", items: ["React", "Next.js", "FastAPI", "WordPress"] },
     { t: "Diseño", sm: "Prototipos de interfaces.", items: ["Figma", "Prototipo de página web"] },
     { t: "IA", sm: "Modelos, voz y demos.", items: ["YOLO", "Gradio", "Ollama", "Whisper"] },
