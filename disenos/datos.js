@@ -102,7 +102,7 @@ const D = {
     { t: "Conceptos básicos de redes", o: "Cisco Networking Academy", f: "abr 2025" },
     { t: "Introduction to Cybersecurity", o: "Cisco Networking Academy", f: "jul 2024" }
   ],
-  competencias: ["Responsabilidad", "Proactividad", "Creatividad", "Trabajo en equipo", "Documentación técnica", "DevSecOps"]
+  competencias: ["Responsabilidad", "Proactividad", "Creatividad", "Trabajo en equipo", "Documentación técnica", "Aprendizaje autónomo"]
 };
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
