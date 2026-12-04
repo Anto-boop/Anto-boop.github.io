@@ -24,7 +24,7 @@ const D = {
       stats: [
         { l: "Equipo", n: "3", u: "personas", d: "que diseñamos, simulamos y programamos el prototipo" },
         { l: "Costo estimado", n: "$40.000", u: "", d: "por unidad, según nuestro análisis de costos" },
-        { l: "Mi parte", n: "Brazo", u: "", d: "programé su control por monitor serial en el ESP32" }
+        { l: "Mi parte", n: "Prototipo", u: "", d: "diseñé el prototipo 3D y ayudé con el código y los costos" }
       ],
       imgs: [
         { src: "img/smartbin-1.jpg", alt: "Render conceptual hecho con IA: SmartBin en una sala" },
