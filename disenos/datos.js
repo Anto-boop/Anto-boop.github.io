@@ -23,7 +23,7 @@ const D = {
       tech: ["ESP32", "Arduino", "C++", "Servomotores", "Sensores", "SketchUp", "Tinkercad"],
       stats: [
         { l: "Equipo", n: "3", u: "personas", d: "que diseñamos, simulamos y programamos el prototipo" },
-        { l: "Costo estimado", n: "$40.000", u: "", d: "por unidad, según nuestro análisis de costos" },
+        { l: "Costo estimado", n: "$40.000", u: "", d: "por unidad en un lote de 20, según nuestro análisis de costos" },
         { l: "Mi parte", n: "Prototipo", u: "", d: "diseñé el prototipo 3D y ayudé con el código y los costos" }
       ],
       imgs: [
