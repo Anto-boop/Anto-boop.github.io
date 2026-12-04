@@ -33,7 +33,7 @@ const D = {
         { src: "img/smartbin-4.jpg", alt: "Pinza triple diseñada en 3D" }
       ],
       nota: "Las imágenes del hogar son renders conceptuales hechos con IA. Las vistas en gris son el prototipo 3D.",
-      links: []
+      links: [{ t: "Ver código", u: "https://github.com/Anto-boop/smartbin" }]
     },
     {
       id: "detector", nombre: "Detector de casco", cat: "IA y visión",
